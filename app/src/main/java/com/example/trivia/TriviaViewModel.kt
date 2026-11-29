@@ -12,6 +12,7 @@ class TriviaViewModel : ViewModel() {
 
     //Use variables that hold live data
     val currentQuestion = MutableLiveData<Question?>()
+    val questionNumber = MutableLiveData<Int>()
     val quizComplete = MutableLiveData<Boolean>()
     val score = MutableLiveData<Int>()
 
@@ -89,6 +90,7 @@ class TriviaViewModel : ViewModel() {
         score.value = 0
         correctNum.value = 0
         quizComplete.value = false
+        questionNumber.value = 0
         showCurrentQuestion()
     }
 
@@ -98,6 +100,7 @@ class TriviaViewModel : ViewModel() {
     private fun showCurrentQuestion() {
         if (currentQuestionIndex < questions.size) {
             currentQuestion.value = questions[currentQuestionIndex]
+            questionNumber.value = questionNumber.value?.plus(1)
         } else {
             currentQuestion.value = null
             quizComplete.value = true
@@ -116,6 +119,7 @@ class TriviaViewModel : ViewModel() {
         }
 
         currentQuestionIndex++
+
         showCurrentQuestion()
     }
 }

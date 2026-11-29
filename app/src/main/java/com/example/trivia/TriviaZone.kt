@@ -45,6 +45,8 @@ class TriviaZone : AppCompatActivity() {
         viewModel.currentQuestion.observe(this) { question ->
 
             if (question != null) {
+
+
                 binding.tvQuestionText.text = question.question
 
                 binding.rbOptionOne.text = question.options[0]
@@ -70,6 +72,9 @@ class TriviaZone : AppCompatActivity() {
                 }
             }
 
+        viewModel.questionNumber.observe(this) { questionNum ->
+            binding.tvQuestionNum.text = "Question: $questionNum"
+        }
             //Calls function from viewModel to get the score of the user after the game is over.
             viewModel.score.observe(this) { currentScore ->
                 Log.d("Trivia", "Score: $currentScore")
@@ -84,6 +89,7 @@ class TriviaZone : AppCompatActivity() {
                 i.putExtra("Correct", viewModel.correctNum.value ?: 0)
                 i.putExtra("Total", 3)
                 startActivity(i)
+                finish()
             }
 
         }
