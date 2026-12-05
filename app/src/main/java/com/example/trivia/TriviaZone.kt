@@ -89,7 +89,6 @@ class TriviaZone : AppCompatActivity() {
                 i.putExtra("Correct", viewModel.correctNum.value ?: 0)
                 i.putExtra("Total", 3)
                 startActivity(i)
-                finish()
             }
 
         }
